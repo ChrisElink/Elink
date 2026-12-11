@@ -20,7 +20,13 @@ jobs:
 
       - name: Unzip the app
         working-directory: .
-        run: unzip -q -o ElinkChannel-AppleTV.zip
+        run: |
+          ls -la
+          Z=$(ls *.zip 2>/dev/null | tail -1)
+          if [ -z "$Z" ]; then echo "::error title=No zip::No .zip file in the repository. Upload ElinkChannel-AppleTV.zip on the Code tab."; exit 1; fi
+          echo "Using $Z"
+          unzip -q -o "$Z"
+          if [ ! -d ElinkChannel-AppleTV ]; then echo "::error title=Wrong zip::$Z does not contain the ElinkChannel-AppleTV folder."; exit 1; fi
 
       - name: Check the three secrets are set
         run: |
